@@ -1,0 +1,6 @@
+@StudentDempProjectWithMappings_HostAddress = http://localhost:5088
+
+GET {{StudentDempProjectWithMappings_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
