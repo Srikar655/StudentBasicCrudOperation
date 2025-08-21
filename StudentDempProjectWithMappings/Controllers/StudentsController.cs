@@ -1,8 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper; // Add this using directive
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using StudentDempProjectWithMappings.Data;
 using StudentDempProjectWithMappings.Models;
-using StudentDempProjectWithMappings.DTOS; // Make sure to add this using directive
+using StudentDempProjectWithMappings.DTOS;
 
 namespace StudentDempProjectWithMappings.Controllers
 {
@@ -11,24 +12,26 @@ namespace StudentDempProjectWithMappings.Controllers
     public class StudentsController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
+        private readonly IMapper _mapper; // The AutoMapper instance
 
-        public StudentsController(ApplicationDbContext context)
+        // Inject IMapper into the constructor
+        public StudentsController(ApplicationDbContext context, IMapper mapper)
         {
             _context = context;
+            _mapper = mapper;
         }
 
         // GET: api/Students
-        // Returns a list of all students.
         [HttpGet]
         public async Task<ActionResult<IEnumerable<StudentDto>>> GetStudents()
         {
             var students = await _context.Students.ToListAsync();
-            var studentDtos = students.Select(student => ToStudentDto(student)).ToList();
+            // Use AutoMapper to map the list of entities to a list of DTOs
+            var studentDtos = _mapper.Map<IEnumerable<StudentDto>>(students);
             return Ok(studentDtos);
         }
 
         // GET: api/Students/5
-        // Returns a single student by their ID.
         [HttpGet("{id}")]
         public async Task<ActionResult<StudentDto>> GetStudent(int id)
         {
@@ -38,12 +41,11 @@ namespace StudentDempProjectWithMappings.Controllers
             {
                 return NotFound();
             }
-
-            return Ok(ToStudentDto(student));
+            // Use AutoMapper to map the single entity to a DTO
+            return Ok(_mapper.Map<StudentDto>(student));
         }
 
         // PUT: api/Students/5
-        // Updates an existing student.
         [HttpPut("{id}")]
         public async Task<IActionResult> PutStudent(int id, StudentDto studentDto)
         {
@@ -59,51 +61,31 @@ namespace StudentDempProjectWithMappings.Controllers
                 return NotFound("Student not found.");
             }
 
-            // Update the properties of the tracked entity from the DTO.
-            studentInDb.FirstName = studentDto.FirstName;
-            studentInDb.LastName = studentDto.LastName;
-            studentInDb.Email = studentDto.Email;
-            studentInDb.DateOfBirth = studentDto.DateOfBirth;
-            studentInDb.EnrollmentDate = studentDto.EnrollmentDate;
-            studentInDb.PhoneNumber = studentDto.PhoneNumber;
-            studentInDb.FatherName = studentDto.FatherName;
-            studentInDb.FatherPhoneNumber = studentDto.FatherPhoneNumber;
-            studentInDb.Address = studentDto.Address;
+            // Use AutoMapper to map the DTO properties onto the existing, tracked entity
+            _mapper.Map(studentDto, studentInDb);
 
-            // Save the changes without the explicit try-catch block.
             await _context.SaveChangesAsync();
 
             return NoContent();
         }
 
         // POST: api/Students
-        // Creates a new student.
         [HttpPost]
         public async Task<ActionResult<StudentDto>> PostStudent(StudentDto createStudentDto)
         {
-            var student = new Student
-            {
-                FirstName = createStudentDto.FirstName,
-                LastName = createStudentDto.LastName,
-                Email = createStudentDto.Email,
-                DateOfBirth = createStudentDto.DateOfBirth,
-                EnrollmentDate = createStudentDto.EnrollmentDate,
-                PhoneNumber = createStudentDto.PhoneNumber,
-                FatherName = createStudentDto.FatherName,
-                FatherPhoneNumber = createStudentDto.FatherPhoneNumber,
-                Address = createStudentDto.Address
-            };
+            // Use AutoMapper to map the incoming DTO to a new Student entity
+            var student = _mapper.Map<Student>(createStudentDto);
 
             _context.Students.Add(student);
             await _context.SaveChangesAsync();
 
-            var studentDto = ToStudentDto(student);
+            // Map the newly created entity (with its new ID) back to a DTO for the response
+            var studentDto = _mapper.Map<StudentDto>(student);
 
             return CreatedAtAction(nameof(GetStudent), new { id = student.Id }, studentDto);
         }
 
         // DELETE: api/Students/5
-        // Deletes a student by their ID.
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteStudent(int id)
         {
@@ -119,21 +101,5 @@ namespace StudentDempProjectWithMappings.Controllers
             return NoContent();
         }
 
-        // Private helper method to map a Student entity to a StudentDto.
-        private static StudentDto ToStudentDto(Student student)
-        {
-            return new StudentDto(
-                student.Id,
-                student.FirstName,
-                student.LastName,
-                student.Email,
-                student.DateOfBirth,
-                student.EnrollmentDate,
-                student.PhoneNumber,
-                student.FatherName,
-                student.FatherPhoneNumber,
-                student.Address
-            );
-        }
     }
 }
