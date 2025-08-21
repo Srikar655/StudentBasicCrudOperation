@@ -1,8 +1,8 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using StudentDemoProjectBasicCrud.Data;
 using StudentDemoProjectBasicCrud.Models;
+using StudentDemoProjectBasicCrud.DTOS; // Make sure to add this using directive
 
 namespace StudentDemoProjectBasicCrud.Controllers
 {
@@ -20,78 +20,86 @@ namespace StudentDemoProjectBasicCrud.Controllers
         // GET: api/Students
         // Returns a list of all students.
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Student>>> GetStudents()
+        public async Task<ActionResult<IEnumerable<StudentDto>>> GetStudents()
         {
             var students = await _context.Students.ToListAsync();
-            return Ok(students);
+            var studentDtos = students.Select(student => ToStudentDto(student)).ToList();
+            return Ok(studentDtos);
         }
 
         // GET: api/Students/5
         // Returns a single student by their ID.
         [HttpGet("{id}")]
-        public async Task<ActionResult<Student>> GetStudent(int id)
+        public async Task<ActionResult<StudentDto>> GetStudent(int id)
         {
             var student = await _context.Students.FindAsync(id);
 
             if (student == null)
             {
-                // Returns a standard 404 Not Found response if the student doesn't exist.
                 return NotFound();
             }
 
-            return Ok(student);
+            return Ok(ToStudentDto(student));
         }
 
         // PUT: api/Students/5
         // Updates an existing student.
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutStudent(int id, Student student)
+        public async Task<IActionResult> PutStudent(int id, StudentDto studentDto)
         {
-            // Checks if the ID in the URL matches the ID in the request body.
-            if (id != student.Id)
+            if (id != studentDto.Id)
             {
-                // Returns a standard 400 Bad Request response.
                 return BadRequest("Student ID mismatch.");
             }
 
-            // This tells Entity Framework to track the student object and its modifications.
-            _context.Entry(student).State = EntityState.Modified;
+            var studentInDb = await _context.Students.FindAsync(id);
 
-            try
+            if (studentInDb == null)
             {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                // This handles the case where the student might have been deleted by another user.
-                if (!StudentExists(id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
+                return NotFound("Student not found.");
             }
 
-            // Returns a standard 204 No Content response, which is a common practice for successful updates.
+            // Update the properties of the tracked entity from the DTO.
+            studentInDb.FirstName = studentDto.FirstName;
+            studentInDb.LastName = studentDto.LastName;
+            studentInDb.Email = studentDto.Email;
+            studentInDb.DateOfBirth = studentDto.DateOfBirth;
+            studentInDb.EnrollmentDate = studentDto.EnrollmentDate;
+            studentInDb.PhoneNumber = studentDto.PhoneNumber;
+            studentInDb.FatherName = studentDto.FatherName;
+            studentInDb.FatherPhoneNumber = studentDto.FatherPhoneNumber;
+            studentInDb.Address = studentDto.Address;
+
+            // Save the changes without the explicit try-catch block.
+            await _context.SaveChangesAsync();
+
             return NoContent();
         }
 
         // POST: api/Students
         // Creates a new student.
         [HttpPost]
-        public async Task<ActionResult<Student>> PostStudent(Student student)
+        public async Task<ActionResult<StudentDto>> PostStudent(StudentDto createStudentDto)
         {
-            // Add the new student to the context.
+            var student = new Student
+            {
+                FirstName = createStudentDto.FirstName,
+                LastName = createStudentDto.LastName,
+                Email = createStudentDto.Email,
+                DateOfBirth = createStudentDto.DateOfBirth,
+                EnrollmentDate = createStudentDto.EnrollmentDate,
+                PhoneNumber = createStudentDto.PhoneNumber,
+                FatherName = createStudentDto.FatherName,
+                FatherPhoneNumber = createStudentDto.FatherPhoneNumber,
+                Address = createStudentDto.Address
+            };
+
             _context.Students.Add(student);
-            // Save the changes to the database, which will generate the new ID.
             await _context.SaveChangesAsync();
 
-            // Returns a standard 201 Created response.
-            // This is the correct RESTful way to indicate a resource has been created.
-            // It includes a 'Location' header pointing to the new student's URL.
-            return CreatedAtAction(nameof(GetStudent), new { id = student.Id }, student);
+            var studentDto = ToStudentDto(student);
+
+            return CreatedAtAction(nameof(GetStudent), new { id = student.Id }, studentDto);
         }
 
         // DELETE: api/Students/5
@@ -102,21 +110,30 @@ namespace StudentDemoProjectBasicCrud.Controllers
             var student = await _context.Students.FindAsync(id);
             if (student == null)
             {
-                // Returns 404 Not Found if the student to be deleted doesn't exist.
                 return NotFound();
             }
 
             _context.Students.Remove(student);
             await _context.SaveChangesAsync();
 
-            // Returns a standard 204 No Content response to indicate successful deletion.
             return NoContent();
         }
 
-        // Private helper method to check if a student exists.
-        private bool StudentExists(int id)
+        // Private helper method to map a Student entity to a StudentDto.
+        private static StudentDto ToStudentDto(Student student)
         {
-            return _context.Students.Any(e => e.Id == id);
+            return new StudentDto(
+                student.Id,
+                student.FirstName,
+                student.LastName,
+                student.Email,
+                student.DateOfBirth,
+                student.EnrollmentDate,
+                student.PhoneNumber,
+                student.FatherName,
+                student.FatherPhoneNumber,
+                student.Address
+            );
         }
     }
 }
