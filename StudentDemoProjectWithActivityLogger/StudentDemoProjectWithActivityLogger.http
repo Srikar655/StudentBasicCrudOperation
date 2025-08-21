@@ -1,0 +1,6 @@
+@StudentDemoProjectWithActivityLogger_HostAddress = http://localhost:5242
+
+GET {{StudentDemoProjectWithActivityLogger_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
