@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.12.35527.113 d17.12
+VisualStudioVersion = 17.12.35527.113
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentDemoProjectBasicCrud", "StudentDemoProjectBasicCrud\StudentDemoProjectBasicCrud.csproj", "{F6E115CF-22FC-4EB8-8393-E25711673EBA}"
 EndProject
@@ -12,6 +12,10 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentDemoProjectPagination&Sorting", "..\StudentDemoProjectPagination&Sorting\StudentDemoProjectPagination&Sorting\StudentDemoProjectPagination&Sorting.csproj", "{42D59D51-A907-4663-AA57-164E8A6C4B5A}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentDemoProjectWithLogger", "StudentDemoProjectWithActivityLogger\StudentDemoProjectWithLogger.csproj", "{09CAE2D1-A3C4-4A05-ADC9-20BBE4646F7A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentDemoProjectWithTestCases", "StudentDemoProjectWithTestCases\StudentDemoProjectWithTestCases.csproj", "{5920FF1A-8050-4BD7-A44C-F0368022EC50}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentProjectWithAngular", "..\StudentProjectWithAngular\StudentProjectWithAngular\StudentProjectWithAngular.csproj", "{125F6192-4A14-4E03-98EA-E749362D87D9}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -39,6 +43,14 @@ Global
 		{09CAE2D1-A3C4-4A05-ADC9-20BBE4646F7A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{09CAE2D1-A3C4-4A05-ADC9-20BBE4646F7A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{09CAE2D1-A3C4-4A05-ADC9-20BBE4646F7A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5920FF1A-8050-4BD7-A44C-F0368022EC50}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5920FF1A-8050-4BD7-A44C-F0368022EC50}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5920FF1A-8050-4BD7-A44C-F0368022EC50}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5920FF1A-8050-4BD7-A44C-F0368022EC50}.Release|Any CPU.Build.0 = Release|Any CPU
+		{125F6192-4A14-4E03-98EA-E749362D87D9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{125F6192-4A14-4E03-98EA-E749362D87D9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{125F6192-4A14-4E03-98EA-E749362D87D9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{125F6192-4A14-4E03-98EA-E749362D87D9}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
