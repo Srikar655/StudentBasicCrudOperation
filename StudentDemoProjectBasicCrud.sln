@@ -17,6 +17,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentDemoProjectWithTestC
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentProjectWithAngular", "..\StudentProjectWithAngular\StudentProjectWithAngular\StudentProjectWithAngular.csproj", "{125F6192-4A14-4E03-98EA-E749362D87D9}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentDemoProjectWithJsonToXml&XmltoJson", "StudentDemoProjectWithJsonToXml&XmltoJson\StudentDemoProjectWithJsonToXml&XmltoJson.csproj", "{58F4DD08-79B7-49C9-A095-9D8E7A4B200F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -51,6 +53,10 @@ Global
 		{125F6192-4A14-4E03-98EA-E749362D87D9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{125F6192-4A14-4E03-98EA-E749362D87D9}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{125F6192-4A14-4E03-98EA-E749362D87D9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{58F4DD08-79B7-49C9-A095-9D8E7A4B200F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{58F4DD08-79B7-49C9-A095-9D8E7A4B200F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{58F4DD08-79B7-49C9-A095-9D8E7A4B200F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{58F4DD08-79B7-49C9-A095-9D8E7A4B200F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

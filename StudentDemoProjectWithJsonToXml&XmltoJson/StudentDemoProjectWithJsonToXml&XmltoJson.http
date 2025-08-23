@@ -1,0 +1,6 @@
+@StudentDemoProjectWithJsonToXml_XmltoJson_HostAddress = http://localhost:5046
+
+GET {{StudentDemoProjectWithJsonToXml_XmltoJson_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
