@@ -1,0 +1,6 @@
+@StudentDemoProjectPagination_Sorting_HostAddress = http://localhost:5225
+
+GET {{StudentDemoProjectPagination_Sorting_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

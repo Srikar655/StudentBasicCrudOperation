@@ -7,19 +7,19 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentDemoProjectBasicCrud
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentDempProjectWithMappings", "StudentDempProjectWithMappings\StudentDempProjectWithMappings.csproj", "{FAE929C1-6BA9-43C1-B60A-9ABFE17701D6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentDemoProjectFileUpload&Download", "..\StudentDemoProjectFileUpload&Download\StudentDemoProjectFileUpload&Download\StudentDemoProjectFileUpload&Download.csproj", "{12EAD96D-3A40-48EB-903E-7BBCA5AEBDFE}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentDemoProjectPagination&Sorting", "..\StudentDemoProjectPagination&Sorting\StudentDemoProjectPagination&Sorting\StudentDemoProjectPagination&Sorting.csproj", "{42D59D51-A907-4663-AA57-164E8A6C4B5A}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentDemoProjectWithLogger", "StudentDemoProjectWithActivityLogger\StudentDemoProjectWithLogger.csproj", "{09CAE2D1-A3C4-4A05-ADC9-20BBE4646F7A}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentDemoProjectWithTestCases", "StudentDemoProjectWithTestCases\StudentDemoProjectWithTestCases.csproj", "{5920FF1A-8050-4BD7-A44C-F0368022EC50}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentProjectWithAngular", "..\StudentProjectWithAngular\StudentProjectWithAngular\StudentProjectWithAngular.csproj", "{125F6192-4A14-4E03-98EA-E749362D87D9}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentDemoProjectWithJsonToXml&XmltoJson", "StudentDemoProjectWithJsonToXml&XmltoJson\StudentDemoProjectWithJsonToXml&XmltoJson.csproj", "{58F4DD08-79B7-49C9-A095-9D8E7A4B200F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentProjectWIthReact", "..\StudentProjectWIthReact\StudentProjectWIthReact\StudentProjectWIthReact.csproj", "{C3000CA7-F654-4572-B4A6-610B187C807E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentDemoProjectFileUpload&Download", "StudentDemoProjectFileUpload&Download\StudentDemoProjectFileUpload&Download\StudentDemoProjectFileUpload&Download.csproj", "{1F9DC4BC-B6DB-4FA9-9E3E-585E0AB7E9CF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentDemoProjectPagination&Sorting", "StudentDemoProjectPagination&Sorting\StudentDemoProjectPagination&Sorting\StudentDemoProjectPagination&Sorting.csproj", "{B2E320E7-DDFE-4385-933C-D53760B32B2D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentProjectWithAngular", "StudentProjectWithAngular\StudentProjectWithAngular\StudentProjectWithAngular.csproj", "{1A1C07FF-0C13-4051-BF49-EBF8F758AA51}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudentProjectWIthReact", "StudentProjectWIthReact\StudentProjectWIthReact\StudentProjectWIthReact.csproj", "{DE36E9EA-88D7-48E9-AD18-1942EC403017}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -35,14 +35,6 @@ Global
 		{FAE929C1-6BA9-43C1-B60A-9ABFE17701D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FAE929C1-6BA9-43C1-B60A-9ABFE17701D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FAE929C1-6BA9-43C1-B60A-9ABFE17701D6}.Release|Any CPU.Build.0 = Release|Any CPU
-		{12EAD96D-3A40-48EB-903E-7BBCA5AEBDFE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{12EAD96D-3A40-48EB-903E-7BBCA5AEBDFE}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{12EAD96D-3A40-48EB-903E-7BBCA5AEBDFE}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{12EAD96D-3A40-48EB-903E-7BBCA5AEBDFE}.Release|Any CPU.Build.0 = Release|Any CPU
-		{42D59D51-A907-4663-AA57-164E8A6C4B5A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{42D59D51-A907-4663-AA57-164E8A6C4B5A}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{42D59D51-A907-4663-AA57-164E8A6C4B5A}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{42D59D51-A907-4663-AA57-164E8A6C4B5A}.Release|Any CPU.Build.0 = Release|Any CPU
 		{09CAE2D1-A3C4-4A05-ADC9-20BBE4646F7A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{09CAE2D1-A3C4-4A05-ADC9-20BBE4646F7A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{09CAE2D1-A3C4-4A05-ADC9-20BBE4646F7A}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -51,18 +43,26 @@ Global
 		{5920FF1A-8050-4BD7-A44C-F0368022EC50}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5920FF1A-8050-4BD7-A44C-F0368022EC50}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5920FF1A-8050-4BD7-A44C-F0368022EC50}.Release|Any CPU.Build.0 = Release|Any CPU
-		{125F6192-4A14-4E03-98EA-E749362D87D9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{125F6192-4A14-4E03-98EA-E749362D87D9}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{125F6192-4A14-4E03-98EA-E749362D87D9}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{125F6192-4A14-4E03-98EA-E749362D87D9}.Release|Any CPU.Build.0 = Release|Any CPU
 		{58F4DD08-79B7-49C9-A095-9D8E7A4B200F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{58F4DD08-79B7-49C9-A095-9D8E7A4B200F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{58F4DD08-79B7-49C9-A095-9D8E7A4B200F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{58F4DD08-79B7-49C9-A095-9D8E7A4B200F}.Release|Any CPU.Build.0 = Release|Any CPU
-		{C3000CA7-F654-4572-B4A6-610B187C807E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{C3000CA7-F654-4572-B4A6-610B187C807E}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{C3000CA7-F654-4572-B4A6-610B187C807E}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{C3000CA7-F654-4572-B4A6-610B187C807E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1F9DC4BC-B6DB-4FA9-9E3E-585E0AB7E9CF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1F9DC4BC-B6DB-4FA9-9E3E-585E0AB7E9CF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1F9DC4BC-B6DB-4FA9-9E3E-585E0AB7E9CF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1F9DC4BC-B6DB-4FA9-9E3E-585E0AB7E9CF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B2E320E7-DDFE-4385-933C-D53760B32B2D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B2E320E7-DDFE-4385-933C-D53760B32B2D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B2E320E7-DDFE-4385-933C-D53760B32B2D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B2E320E7-DDFE-4385-933C-D53760B32B2D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1A1C07FF-0C13-4051-BF49-EBF8F758AA51}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1A1C07FF-0C13-4051-BF49-EBF8F758AA51}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1A1C07FF-0C13-4051-BF49-EBF8F758AA51}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1A1C07FF-0C13-4051-BF49-EBF8F758AA51}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DE36E9EA-88D7-48E9-AD18-1942EC403017}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DE36E9EA-88D7-48E9-AD18-1942EC403017}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DE36E9EA-88D7-48E9-AD18-1942EC403017}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DE36E9EA-88D7-48E9-AD18-1942EC403017}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

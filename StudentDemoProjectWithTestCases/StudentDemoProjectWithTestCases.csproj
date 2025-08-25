@@ -19,8 +19,4 @@
     </PackageReference>
   </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\..\StudentProjectWithAngular\StudentProjectWithAngular\StudentProjectWithAngular.csproj" />
-  </ItemGroup>
-
 </Project>
